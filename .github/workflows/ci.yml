@@ -14,6 +14,20 @@ jobs:
       - name: Check out twinapi
         uses: actions/checkout@v7
 
+      - name: Check out pinned wellmanifest/pcb standard
+        uses: actions/checkout@v7
+        with:
+          repository: wellmanifest/pcb
+          ref: ce3fc13ba20b6f3fecc1fd2d6e0585fd4bb9559f
+          path: wellmanifest/pcb
+
+      - name: Check out pinned wellmanifest/sch standard
+        uses: actions/checkout@v7
+        with:
+          repository: wellmanifest/sch
+          ref: 11c79626932de55de7027aa6ca0b0301ec4f05bd
+          path: wellmanifest/sch
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
@@ -26,4 +40,7 @@ jobs:
           python -m pip install -e '.[dev]'
 
       - name: Run unit tests
+        env:
+          WELLMANIFEST_PCB_STANDARD: ${{ github.workspace }}/wellmanifest/pcb
+          WELLMANIFEST_SCH_STANDARD: ${{ github.workspace }}/wellmanifest/sch
         run: pytest -q
